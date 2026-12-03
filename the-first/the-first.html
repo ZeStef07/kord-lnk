@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KØRD — The First | Écouter l'album</title>
+  <meta name="description" content="Écoutez « The First », le premier album Clubhouse de KØRD, disponible sur toutes les plateformes de streaming." />
+
+  <!-- Open Graph pour un bel aperçu lors du partage sur les réseaux -->
+  <meta property="og:title" content="KØRD — The First" />
+  <meta property="og:description" content="Album Clubhouse Music • Violon, harpe, ukulélé & percussions du monde." />
+  <meta property="og:image" content="the-first.png" />
+  <meta property="og:type" content="music.album" />
+
+  <style>
+    :root {
+      --bg-dark: #0b0b0e;
+      --surface: #15151b;
+      --surface-hover: #1f1f28;
+      --gold: #d4af37;
+      --gold-light: #f3d06b;
+      --text-main: #f8f8fa;
+      --text-muted: #a8a8b3;
+      --border: rgba(212, 175, 55, 0.28);
+      --focus-ring: #f3d06b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      /* Halo lumineux subtil inspiré des projecteurs et lasers de la pochette */
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(168, 50, 121, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(30, 64, 175, 0.12), transparent 50%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    /* Lien d'évitement pour l'accessibilité clavier */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+      background: var(--gold);
+      color: #000;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(21, 21, 27, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .cover-wrapper {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 1.25rem;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      background: #1a1a22;
+    }
+
+    .cover-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .artist {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 0.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .platforms-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .platform-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 56px; /* Zone tactile confortable (WCAG) */
+      padding: 0.85rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.85rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .platform-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .platform-link:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-color: var(--gold-light);
+    }
+
+    .platform-info {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .platform-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .cta-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0b0b0e;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Respect de la préférence utilisateur pour la réduction des animations */
+    @media (prefers-reduced-motion: reduce) {
+      .platform-link {
+        transition: none;
+      }
+      .platform-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#plateformes" class="skip-link">Aller directement aux plateformes d'écoute</a>
+
+  <main class="card">
+    <div class="cover-wrapper">
+      <!-- Place le fichier image de ta pochette dans le même dossier sous le nom "pochette.jpg" -->
+      <img
+        src="the-first.png"
+        alt="Pochette de l'album The First de KØRD : l'artiste vu de dos jouant du violon sur scène devant un public"
+        width="210"
+        height="210"
+      />
+    </div>
+
+    <span class="badge">Album • Clubhouse Music</span>
+    <h1>THE FIRST</h1>
+    <p class="artist">KØRD</p>
+    <p class="subtitle">Choisissez votre plateforme pour écouter l'album</p>
+
+    <nav aria-label="Plateformes de streaming">
+      <ul id="plateformes" class="platforms-list">
+        <!-- PLATEFORME 1 : Spotify -->
+        <li>
+          <a
+            class="platform-link"
+            href="https://open.spotify.com/album/1aO1OK5ee9g1L6UFo1DXvm"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Écouter The First de KØRD sur Spotify (nouvel onglet)"
+          >
+            <span class="platform-info">
+              <svg class="platform-icon" viewBox="0 0 24 24" fill="#1ED760" aria-hidden="true">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+              </svg>
+              <span>Spotify</span>
+            </span>
+            <span class="cta-pill">Écouter</span>
+          </a>
+        </li>
+
+        <!-- PLATEFORME 2 : Apple Music -->
+        <li>
+          <a
+            class="platform-link"
+            href="https://music.apple.com/fr/album/the-first/6778155785"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Écouter The First de KØRD sur Apple Music (nouvel onglet)"
+          >
+            <span class="platform-info">
+              <svg class="platform-icon" viewBox="0 0 24 24" fill="#FA243C" aria-hidden="true">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.75 15.65c0 1.35-1.05 2.35-2.45 2.35-1.25 0-2.15-.8-2.15-1.95 0-1.2 1-2.05 2.4-2.15.45-.03.85 0 1.15.05V8.7l-5.5 1.15v6.95c0 1.35-1.05 2.35-2.45 2.35-1.25 0-2.15-.8-2.15-1.95 0-1.2 1-2.05 2.4-2.15.45-.03.85 0 1.15.05V7.35c0-.5.35-.9.85-1l6.4-1.35c.55-.1 1.05.3 1.05.85v9.8z"/>
+              </svg>
+              <span>Apple Music</span>
+            </span>
+            <span class="cta-pill">Écouter</span>
+          </a>
+        </li>
+
+        <!-- PLATEFORME 3 : Deezer -->
+        <li>
+          <a
+            class="platform-link"
+            href="https://www.deezer.com/fr/album/1001175591"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Écouter The First de KØRD sur Deezer (nouvel onglet)"
+          >
+            <span class="platform-info">
+              <svg class="platform-icon" viewBox="0 0 24 24" fill="#A238FF" aria-hidden="true">
+                <path d="M18.81 4.16v3.03H24V4.16h-5.19zM6.27 8.38v3.027h5.189V8.38h-5.19zm12.54 0v3.027H24V8.38h-5.19zM6.27 12.594v3.027h5.189v-3.027h-5.19zm6.27 0v3.027h5.19v-3.027h-5.19zm6.27 0v3.027H24v-3.027h-5.19zM0 16.81v3.029h5.19v-3.03H0zm6.27 0v3.029h5.189v-3.03h-5.19zm6.27 0v3.029h5.19v-3.03h-5.19zm6.27 0v3.029H24v-3.03h-5.19z"/>
+              </svg>
+              <span>Deezer</span>
+            </span>
+            <span class="cta-pill">Écouter</span>
+          </a>
+        </li>
+
+        <!-- PLATEFORME 4 : YouTube Music (ou Amazon Music / SoundCloud selon ton HyperFollow) -->
+        <li>
+          <a
+            class="platform-link"
+            href="https://music.youtube.com/playlist?list=OLAK5uy_lKdR4YdjO3sobASsKpO21WTH_vcRPxgso&si=t8wdNHQQgTIv8xYm&drli=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Écouter The First de KØRD sur YouTube Music (nouvel onglet)"
+          >
+            <span class="platform-info">
+              <svg class="platform-icon" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true">
+                <path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/>
+              </svg>
+              <span>YouTube Music</span>
+            </span>
+            <span class="cta-pill">Écouter</span>
+          </a>
+        </li>
+
+        <!-- PLATEFORME 5 : iTunes Store -->
+        <!-- <li>
+          <a
+            class="platform-link"
+            href="https://music.apple.com/fr/album/the-first/6778155785?uo=4&app=itunes&at=1001lry3&ct=dashboard"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Télécharger The First de KØRD sur iTunes (nouvel onglet)"
+          >
+            <span class="platform-info">
+              Logo officiel iTunes (anneau dégradé magenta/violet/bleu et double croche blanche)
+              <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="itunes-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF5E62" />
+                    <stop offset="50%" stop-color="#C84B9E" />
+                    <stop offset="100%" stop-color="#4A90E2" />
+                  </linearGradient>
+                </defs>
+                <circle cx="12" cy="12" r="12" fill="url(#itunes-grad)" />
+                <circle cx="12" cy="12" r="9.8" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity="0.9" />
+                <path fill="#FFFFFF" d="M15.4 6.7l-5.3 1.1c-.4.08-.6.38-.6.78v5.55c-.35-.15-.78-.2-1.22-.1-1.05.22-1.78 1.04-1.62 1.84.16.8 1.15 1.27 2.2 1.05.9-.2 1.54-.84 1.62-1.54V9.9l4.3-.9v4.13c-.35-.15-.78-.2-1.22-.1-1.05.22-1.78 1.04-1.62 1.84.16.8 1.15 1.27 2.2 1.05.9-.2 1.54-.84 1.62-1.54V7.35c0-.45-.36-.74-.8-.65z" />
+              </svg>
+              <span>iTunes</span>
+            </span>
+            <span class="cta-pill">Télécharger</span>
+          </a>
+        </li> -->
+      </ul>
+    </nav>
+
+    <footer>
+      <p>© 2026 KØRD — Tous droits réservés</p>
+    </footer>
+  </main>
+</body>
+</html>
